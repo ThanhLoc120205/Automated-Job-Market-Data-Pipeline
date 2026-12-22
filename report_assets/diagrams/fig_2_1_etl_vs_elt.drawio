@@ -1,0 +1,56 @@
+<mxfile host="app.diagrams.net" modified="2026-12-20T04:00:00.000Z" agent="Antigravity" version="24.7.0">
+  <diagram id="etl-vs-elt" name="ETL vs ELT">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="460" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Title labels -->
+        <mxCell id="t_etl" value="Quy trình ETL (Đề tài sử dụng)" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#1E3A5F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="320" height="30" as="geometry" />
+        </mxCell>
+        <!-- ETL Row -->
+        <mxCell id="e1" value="&lt;b&gt;Extract&lt;/b&gt;&lt;br&gt;Thu thập dữ liệu thô&lt;br&gt;(Web, CSV, API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A5F;strokeWidth=1.8;fontSize=12;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="165" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="&lt;b&gt;Transform&lt;/b&gt;&lt;br&gt;Làm sạch, chuẩn hóa,&lt;br&gt;khử trùng lặp (Python)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF3FA;strokeColor=#1E3A5F;strokeWidth=1.8;fontSize=12;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="260" y="70" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="&lt;b&gt;Load&lt;/b&gt;&lt;br&gt;Nạp dữ liệu sạch vào&lt;br&gt;CSDL quan hệ (SQLite)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A5F;strokeWidth=1.8;fontSize=12;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="495" y="70" width="175" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="&lt;b&gt;Serve &amp;amp; BI&lt;/b&gt;&lt;br&gt;Dashboard trực quan&lt;br&gt;(Streamlit / Plotly)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F6F9;strokeColor=#1E3A5F;strokeWidth=1.8;fontSize=12;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="725" y="70" width="175" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ae1" style="endArrow=block;endFill=1;strokeColor=#1E3A5F;strokeWidth=1.6;" edge="1" parent="1" source="e1" target="e2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae2" style="endArrow=block;endFill=1;strokeColor=#1E3A5F;strokeWidth=1.6;" edge="1" parent="1" source="e2" target="e3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae3" style="endArrow=block;endFill=1;strokeColor=#1E3A5F;strokeWidth=1.6;" edge="1" parent="1" source="e3" target="e4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- Divider -->
+        <mxCell id="div" value="" style="line;strokeWidth=1;dashed=1;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="860" height="10" as="geometry" />
+        </mxCell>
+        <!-- ELT Row -->
+        <mxCell id="t_elt" value="Quy trình ELT (Mô hình kho dữ liệu hiện đại)" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#4A5568;" vertex="1" parent="1">
+          <mxGeometry x="40" y="215" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" value="&lt;b&gt;Extract&lt;/b&gt;&lt;br&gt;Thu thập dữ liệu thô&lt;br&gt;(Đa nguồn, chưa lọc)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A5568;strokeWidth=1.6;fontSize=12;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="165" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="&lt;b&gt;Load&lt;/b&gt;&lt;br&gt;Nạp nguyên bản vào&lt;br&gt;Data Lake / Cloud DW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A5568;strokeWidth=1.6;fontSize=12;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="260" y="260" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="&lt;b&gt;Transform&lt;/b&gt;&lt;br&gt;Biến đổi trực tiếp bên&lt;br&gt;trong kho (SQL / dbt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#4A5568;strokeWidth=1.6;fontSize=12;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="495" y="260" width="175" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" value="&lt;b&gt;Analytics &amp;amp; ML&lt;/b&gt;&lt;br&gt;Báo cáo, mô hình dự báo&lt;br&gt;trên dữ liệu quy mô lớn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#4A5568;strokeWidth=1.6;fontSize=12;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="725" y="260" width="175" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="al1" style="endArrow=block;endFill=1;strokeColor=#4A5568;strokeWidth=1.5;" edge="1" parent="1" source="l1" target="l2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="al2" style="endArrow=block;endFill=1;strokeColor=#4A5568;strokeWidth=1.5;" edge="1" parent="1" source="l2" target="l3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="al3" style="endArrow=block;endFill=1;strokeColor=#4A5568;strokeWidth=1.5;" edge="1" parent="1" source="l3" target="l4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="note" value="Ghi chú: Đề tài chọn ETL vì dữ liệu đầu vào cần chuẩn hóa phức tạp bằng Regex/Python trước khi lưu vào SQLite cục bộ." style="text;html=1;align=left;fontSize=11;fontStyle=2;fontColor=#555555;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="365" width="820" height="25" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

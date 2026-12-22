@@ -1,0 +1,261 @@
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  sqlite_db: "data/job_market.db"
+  log_file: "logs/pipeline.log"
+
+salary:
+  hours_per_year: 2080
+  weeks_per_year: 52
+  months_per_year: 12
+  work_days_per_year: 260
+  min_annual_cad: 15000
+  max_annual_cad: 1000000
+  max_hourly_teaching_cad: 85
+
+role_categories:
+  - name: "Academic/Research"
+    patterns:
+      - '\bprofessor\b'
+      - '\bprofesseur\b'
+      - '\benseignant(?:e)?s?\b'
+      - '\binstructor\b'
+      - '\blecturer\b'
+      - '\btutor\b'
+      - '\bmentor\b'
+      - '\batpuo\b'
+      - '\bresearch analyst\b'
+      - '\brecherche\b'
+      - '\bcharge de cours\b'
+      - '\bcharg[ée] de cours\b'
+  - name: "Analytics Engineer"
+    patterns:
+      - '\banalytics engineer\b'
+      - '\bing[ée]nieur.{0,8}analytique\b'
+  - name: "Data Engineer"
+    patterns:
+      - '\bdata engineer(?:ing)?\b'
+      - '\bing[ée]nieur.{0,10}donn[ée]es\b'
+      - '\betl\b'
+      - '\bdata platform\b'
+      - '\bcustomer data platforms?\b'
+      - '\bdata pipeline\b'
+      - '\bdata architect\b'
+      - '\barchitecte.{0,10}donn[ée]es\b'
+      - '\bdata delivery\b'
+      - '\badministrat(?:eur|rice).{0,25}base de donn[ée]es\b'
+      - '\bdatabase administrator\b'
+      - '\bdba\b'
+  - name: "AI/ML Engineer"
+    patterns:
+      - '\bai engineer\b'
+      - '\bapplied ai\b'
+      - '\bml engineer\b'
+      - '\bmachine learning engineer\b'
+      - '\bgenerative ai\b'
+      - '\bgen ?ai\b'
+      - '\bintelligence artificielle\b'
+      - '\bai\s*(?:&|and|\+|/)\s*'
+      - '\bai\b'
+      - '\bllm\b'
+      - '\bnlp\b'
+      - '\bcomputer vision\b'
+      - '\brobotics\b'
+      - '\brobotique\b'
+  - name: "Data Scientist"
+    patterns:
+      - '\bdata scien(?:tist|ce)\b'
+      - '\bapplied scientist\b'
+      - '\bdecision scientist\b'
+      - '\bscience des donn[ée]es\b'
+      - '\bscientifique de donn[ée]es\b'
+      - '\bmachine learning\b'
+      - '\bapprentissage automatique\b'
+      - '\bactuariat\b'
+  - name: "BI Analyst"
+    patterns:
+      - '\bbusiness intelligence\b'
+      - '\bbi\s+(?:analyst|developer|engineer|specialist|consultant|lead)\b'
+      - '\bbi\b'
+      - '\bintelligence d[\x27\u2019]affaires\b'
+      - '\bpower bi\b'
+      - '\btableau\b'
+      - '\bpower platform\b'
+  - name: "Data Analyst"
+    patterns:
+      - '\bdata\s*(?:&|and|/)?\s*reporting analyst\b'
+      - '\bdata analyst\b'
+      - '\bdata analytics\b'
+      - '\bdata specialist\b'
+      - '\bdata quality\b'
+      - '\bdata governance\b'
+      - '\banalyste.{0,10}donn[ée]es\b'
+      - '\banalytics\b'
+      - '\breporting analyst\b'
+      - '\binsights analyst\b'
+      - '\bquantitative analyst\b'
+      - '\btransaction diligence.*reporting\b'
+  - name: "Cloud/DevOps Engineer"
+    patterns:
+      - '\bcloud\b'
+      - '\bdevops\b'
+      - '\bsre\b'
+      - '\bsite reliability\b'
+      - '\bplatform engineer\b'
+      - '\binfrastructure engineer\b'
+      - '\baws\b'
+      - '\bazure\b'
+      - '\bgcp\b'
+      - '\bkubernetes\b'
+      - '\binfonuagique\b'
+  - name: "Software/QA Engineer"
+    patterns:
+      - '\bsoftware (?:engineer|developer|architect)\b'
+      - '\bfull[- ]?stack\b'
+      - '\bback[- ]?end\b'
+      - '\bfront[- ]?end\b'
+      - '\bweb developer\b'
+      - '\bmobile developer\b'
+      - '\bdeveloper\b'
+      - '\bprogrammer\b'
+      - '\bprogrammeur\b'
+      - '\bd[ée]veloppeur(?:euse)?\b'
+      - '\bapplication developer\b'
+      - '\bforward deploy(?:ed)? engineer\b'
+      - '\bsoftware\b'
+      - '\bqa\b'
+      - '\bquality assurance\b'
+      - '\bfunctional test\b'
+      - '\btest automation\b'
+      - '\btechnical lead\b'
+      - '\bmember of technical staff\b'
+  - name: "IT/Cybersecurity"
+    patterns:
+      - '\bcyber(?: ?security)?\b'
+      - '\bit security\b'
+      - '\binformation security\b'
+      - '\bprivacy program\b'
+      - '\binformation technology\b'
+      - '\bit\s+(?:support|specialist|infrastructure|manager|director|analyst|technician|administrator)\b'
+      - '\bspecialist it\b'
+      - '\bsystem(?:s)? administrator\b'
+      - '\bnetwork (?:engineer|administrator|analyst)\b'
+      - '\bhelp ?desk\b'
+      - '\btechnical support\b'
+      - '\bcomputer science support\b'
+      - '\binformatique\b'
+      - '\br[ée]seautique\b'
+      - '\bgestion des applications\b'
+      - '\btechnology transformation\b'
+      - '\bworkday\b'
+      - '\bmartech\b'
+      - '\bsupport\b'
+  - name: "Business Analyst"
+    patterns:
+      - '\bbusiness\s*(?:&|/|and)?\s*(?:[a-z]+\s+)?analyst\b'
+      - '\bsystems? analyst\b'
+      - '\bfunctional analyst\b'
+      - '\bprocess analyst\b'
+      - '\bprogram analyst\b'
+      - '\bbusiness systems\b'
+      - '\bbusiness architecture\b'
+      - '\banalyste d[\x27\u2019]affaires\b'
+      - '\banalyste fonctionnel(?:le)?\b'
+      - '\bsenior analyst\b'
+      - '\banalyste\b'
+      - '\bproduct owner(?:ship)?\b'
+  - name: "Product/Project Manager"
+    patterns:
+      - '\bproduct manager\b'
+      - '\bproject manager\b'
+      - '\bprogram manager\b'
+      - '\bmanager of projects\b'
+      - '\bgestionnaire de projets?\b'
+      - '\bproject management\b'
+      - '\bproject coordinator\b'
+      - '\bcoordonnateur de projet\b'
+      - '\bcapacity planning\b'
+      - '\bpmo\b'
+      - '\boperations manager\b'
+      - '\bstrategy director\b'
+      - '\bengineering manager\b'
+      - '\bcharg[ée] de projet\b'
+      - '\bbid manager\b'
+  - name: "Finance/Accounting/Risk"
+    patterns:
+      - '\baudit\b'
+      - '\bfinanc(?:e|ial)\b'
+      - '\btax\b'
+      - '\bpayroll\b'
+      - '\bcompliance\b'
+      - '\bfraud risk\b'
+      - '\brisk\s*(?:&|and)\s*governance\b'
+      - '\bvaluations?\b'
+      - '\bcost controller\b'
+      - '\bdeals\b'
+      - '\bfp&a\b'
+  - name: "Engineering/Science"
+    patterns:
+      - '\bproject engineer\b'
+      - '\belectrical\b'
+      - '\bhuman factors engineer\b'
+      - '\benvironmental scientist\b'
+      - '\becologist\b'
+      - '\blaboratoire\b'
+      - '\bhoist\b'
+      - '\bagronom(?:y|ist)\b'
+  - name: "Business/HR/Admin/Sales"
+    patterns:
+      - '\bhuman resources\b'
+      - '\bhr\b'
+      - '\bindustrial relations\b'
+      - '\bpeople (?:advisory|consulting)\b'
+      - '\bphilanthropy\b'
+      - '\bmerchandiser\b'
+      - '\bsales\b'
+      - '\bvendeur\b'
+      - '\boperations administrator\b'
+      - '\bbureau\b'
+      - '\bcamp de jour\b'
+      - '\bchef de pupitre\b'
+      - '\brestauration\b'
+      - '\br[ée]ception\b'
+      - '\bgreenhouse experience\b'
+  - name: "Trades/Manufacturing/Logistics"
+    patterns:
+      - '\bcamionneur\b'
+      - '\bchauffeur\b'
+      - '\bm[ée]canicien\b'
+      - '\bd[ée]bosseleur\b'
+      - '\bop[ée]rateur\b'
+      - '\binstallateur\b'
+      - '\bmonteur\b'
+      - '\bjournalier\b'
+      - '\bproduction\b'
+      - '\bsoins\b'
+
+skills_keywords:
+  - SQL
+  - Python
+  - R
+  - Excel
+  - Power BI
+  - Tableau
+  - Looker
+  - AWS
+  - Azure
+  - GCP
+  - Snowflake
+  - BigQuery
+  - Databricks
+  - Spark
+  - Airflow
+  - dbt
+  - ETL
+  - Git
+  - Docker
+  - Pandas
+  - Scikit-learn
+  - Statistics
+  - A/B Testing
+  - Machine Learning

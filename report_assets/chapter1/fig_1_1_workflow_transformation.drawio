@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net" modified="2026-12-22T02:01:00.000Z" agent="Antigravity" version="24.7.0">
+  <diagram id="fig-1-1-transform" name="Hình 1.1 Chuyển đổi quy trình">
+    <mxGraphModel dx="1060" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="480" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="grp_old" value="TRƯỚC ĐÂY: Quy trình thủ công rời rạc (chu kỳ 3 ngày / lần)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#FEF2F2;strokeColor=#B91C1C;strokeWidth=1.6;dashed=1;fontStyle=1;fontSize=12;fontColor=#991B1B;fontFamily=Times New Roman;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="25" width="960" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="o1" value="&lt;b&gt;Thu thập bằng Extension&lt;/b&gt;&lt;br&gt;Indeed, Glassdoor, ZipRecruiter&lt;br&gt;(lặp lại mỗi 3 ngày)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B91C1C;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="60" y="72" width="205" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" value="&lt;b&gt;Tệp CSV rời rạc&lt;/b&gt;&lt;br&gt;Lệch 7 cột / 11 cột, lương&lt;br&gt;&amp;amp; địa điểm song ngữ lẫn lộn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B91C1C;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="305" y="72" width="205" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" value="&lt;b&gt;Xử lý bảng tính thủ công&lt;/b&gt;&lt;br&gt;Dễ trùng lặp, sai ngoại lệ&lt;br&gt;lương, tốn công làm lại" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B91C1C;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="550" y="72" width="205" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="o4" value="&lt;b&gt;Thiếu vết thời gian&lt;/b&gt;&lt;br&gt;Không có CSDL trung tâm,&lt;br&gt;log hay theo dõi vòng đời tin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B91C1C;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="795" y="72" width="170" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="ao1" style="endArrow=block;endFill=1;strokeColor=#B91C1C;strokeWidth=1.5;" edge="1" parent="1" source="o1" target="o2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ao2" style="endArrow=block;endFill=1;strokeColor=#B91C1C;strokeWidth=1.5;" edge="1" parent="1" source="o2" target="o3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ao3" style="endArrow=block;endFill=1;strokeColor=#B91C1C;strokeWidth=1.5;" edge="1" parent="1" source="o3" target="o4"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="grp_new" value="ĐỀ TÀI ĐỀ XUẤT: Hệ thống Automated Job Market Data Pipeline 3 tầng (nguồn trọng tâm: Indeed Canada)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#F8FAFC;strokeColor=#1E3A5F;strokeWidth=1.8;fontStyle=1;fontSize=12;fontColor=#1E3A5F;fontFamily=Times New Roman;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="235" width="960" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="&lt;b&gt;Tầng 1: Extract&lt;/b&gt;&lt;br&gt;Chrome Extension (MV3)&lt;br&gt;11 trường • fallback • delay&lt;br&gt;→ Kho tệp CSV thô" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A5F;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="60" y="282" width="195" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;Tầng 2A: Transform&lt;/b&gt;&lt;br&gt;Python / Pandas / YAML / Regex&lt;br&gt;Lương Annual CAD • tỉnh bang&lt;br&gt;kỹ năng • khử trùng 2 tầng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF3FA;strokeColor=#1E3A5F;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="290" y="282" width="215" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;Tầng 2B: Load &amp;amp; Vòng đời&lt;/b&gt;&lt;br&gt;SQLite (WAL mode, 4 bảng)&lt;br&gt;Nạp tăng dần lũy đẳng&lt;br&gt;first/last_seen_at • days_active" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=#1E3A5F;fontColor=#FFFFFF;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="540" y="282" width="205" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;Tầng 3: Serve &amp;amp; BI&lt;/b&gt;&lt;br&gt;Streamlit &amp;amp; Plotly (3 tab)&lt;br&gt;Lọc thời gian, ngoại lệ,&lt;br&gt;xu hướng ngày &amp;amp; xuất CSV" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#0F766E;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="780" y="282" width="185" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="an1" style="endArrow=block;endFill=1;strokeColor=#1E3A5F;strokeWidth=1.6;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="an2" style="endArrow=block;endFill=1;strokeColor=#1E3A5F;strokeWidth=1.6;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="an3" style="endArrow=block;endFill=1;strokeColor=#0F766E;strokeWidth=1.6;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="tr_arr" value="Phát triển &amp;amp; tự động hóa" style="shape=flexArrow;endArrow=classic;fillColor=#EBF3FA;strokeColor=#1E3A5F;fontSize=11;fontStyle=1;fontColor=#1E3A5F;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="180" as="sourcePoint" />
+            <mxPoint x="510" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

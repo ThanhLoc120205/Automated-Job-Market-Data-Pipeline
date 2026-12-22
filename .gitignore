@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# Pipeline outputs & logs
+data/processed/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documents & Office lock files
+.~lock.*
+*.docx
+*.pdf

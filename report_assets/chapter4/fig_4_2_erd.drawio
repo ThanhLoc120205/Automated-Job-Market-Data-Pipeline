@@ -1,0 +1,26 @@
+<mxfile host="app.diagrams.net" modified="2026-12-21T01:20:00.000Z" agent="Antigravity" version="24.7.0">
+  <diagram id="erd-sqlite" name="Sơ đồ ERD SQLite">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tb_jobs" value="&lt;b&gt;jobs (30 cột — 285 bản ghi)&lt;/b&gt;&lt;hr&gt;PK job_key : TEXT&lt;br&gt;company, title, link : TEXT&lt;br&gt;salary_raw, salary_period : TEXT&lt;br&gt;salary_min, max, avg : REAL&lt;br&gt;is_salary_outlier : INTEGER&lt;br&gt;location_raw, city, province, work_mode : TEXT&lt;br&gt;is_remote : INTEGER&lt;br&gt;apply_method, job_type, posted_date : TEXT&lt;br&gt;crawled_at, crawled_date : TEXT&lt;br&gt;first_seen_at, last_seen_at : TEXT&lt;br&gt;days_active : INTEGER&lt;br&gt;seniority_level, role_category, skills : TEXT&lt;br&gt;job_description, source_file, updated_at : TEXT&lt;br&gt;page_num : INTEGER" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1E3A5F;strokeWidth=1.8;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="330" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="tb_skills" value="&lt;b&gt;job_skills (379 bản ghi)&lt;/b&gt;&lt;hr&gt;PK, FK job_key : TEXT&lt;br&gt;PK skill : TEXT&lt;br&gt;&lt;i&gt;(ON DELETE CASCADE)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#EBF3FA;strokeColor=#1E3A5F;strokeWidth=1.8;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="490" y="60" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="tb_runs" value="&lt;b&gt;etl_runs (7 lần chạy)&lt;/b&gt;&lt;hr&gt;PK run_id : INTEGER (AUTO)&lt;br&gt;run_at : TEXT&lt;br&gt;files_processed : INTEGER&lt;br&gt;raw_rows, unique_rows : INTEGER&lt;br&gt;status, notes : TEXT" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.6;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="490" y="200" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tb_pf" value="&lt;b&gt;processed_files (11 tệp)&lt;/b&gt;&lt;hr&gt;PK filename : TEXT&lt;br&gt;processed_at : TEXT&lt;br&gt;row_count : INTEGER" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.6;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="490" y="360" width="260" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="rel" value="1 : N" style="endArrow=ERmany;startArrow=ERone;strokeColor=#1E3A5F;strokeWidth=1.8;fontSize=11;fontStyle=1;fontFamily=Times New Roman;" edge="1" parent="1" source="tb_jobs" target="tb_skills"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="idx" value="&lt;b&gt;Chỉ mục tối ưu truy vấn (Indexes):&lt;/b&gt;&lt;br&gt;idx_jobs_province • idx_jobs_role&lt;br&gt;idx_jobs_seniority • idx_jobs_crawled_date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B7791F;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="330" height="75" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
